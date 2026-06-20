@@ -1,0 +1,177 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #fdb606;
+  --ifm-color-primary-dark: #e7a502;
+  --ifm-color-primary-darker: #da9c02;
+  --ifm-color-primary-darkest: #b48101;
+  --ifm-color-primary-light: #fdbe20;
+  --ifm-color-primary-lighter: #fdc12d;
+  --ifm-color-primary-lightest: #fecd53;
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #fdb606;
+  --ifm-color-primary-dark: #e7a502;
+  --ifm-color-primary-darker: #da9c02;
+  --ifm-color-primary-darkest: #b48101;
+  --ifm-color-primary-light: #fdbe20;
+  --ifm-color-primary-lighter: #fdc12d;
+  --ifm-color-primary-lightest: #fecd53;
+}
+
+/* Custom Styles */
+.menu__list .menu__list {
+  padding-left: 0.75rem;
+}
+
+.menu__list-item-collapsible {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.menu__list-item-collapsible > .menu__link {
+  color: #000 !important;
+}
+
+.menu__link {
+  font-size: 0.92rem;
+}
+
+.menu__link:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme='dark'] .menu__link:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.menu__link--sublist-caret {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.menu__link--active {
+  font-weight: 700;
+}
+
+.theme-doc-sidebar-menu {
+  font-size: 0.85rem;
+}
+
+.theme-doc-sidebar-item-category-level-1 {
+  margin-top: 1rem;
+  color: #000;
+}
+[data-theme='dark'] .menu__list-item-collapsible > .menu__link {
+  color: #fff !important;
+}
+
+.theme-doc-breadcrumbs {
+  display: none;
+}
+
+.theme-doc-footer,
+.theme-doc-toc-mobile,
+.theme-edit-this-page {
+  display: none;
+}
+
+.pagination-nav {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+[data-theme='dark'] .pagination-nav {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pagination-nav__label {
+  font-size: 0.9rem;
+  text-transform: capitalize;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+
+.pagination-nav__link:hover .pagination-nav__sublabel {
+  color: var(--ifm-color-primary);
+}
+
+.pagination-nav__link {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+.pagination-nav__link:hover {
+  background: transparent !important;
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.pagination-nav__link--next {
+  text-align: right;
+}
+
+.pagination-nav__link--prev .pagination-nav__label::before {
+  content: "← ";
+}
+
+.pagination-nav__link--next .pagination-nav__label::after {
+  content: " →";
+}
+
+
+/* Navbar */
+.navbar {
+  height: 72px;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 996px) {
+  .navbar {
+    backdrop-filter: none;
+  }
+}
+
+.navbar__title {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.navbar__title::after {
+  content: " Docs";
+  opacity: 0.6;
+  font-weight: 500;
+}
+
+.navbar__link {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.navbar__item {
+  margin-right: 1rem;
+}
+
+.navbar-platform-button {
+  background: var(--ifm-color-primary);
+  color: #111 !important;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
