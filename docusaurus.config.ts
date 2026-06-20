@@ -83,17 +83,17 @@ const config: Config = {
       items: [
         {
           label: 'Hives',
-          to: '/core/hives',
+          to: '/docs/core/hives',
           position: 'left',
         },
         {
           label: 'Hackathons',
-          to: '/hackathons/manage-hives',
+          to: '/docs/hackathons/manage-hives',
           position: 'left',
         },
         {
           label: 'Organizations',
-          to: '/orgs/why-nexthive',
+          to: '/docs/org/why-nexthive',
           position: 'left',
         },
 
