@@ -82,18 +82,18 @@ const config: Config = {
       },
       items: [
         {
-          label: 'Concepts',
-          to: '/docs/core-concepts',
+          label: 'Hives',
+          to: '/core/hives',
           position: 'left',
         },
         {
-          label: 'Guides',
-          to: '/docs/how-to-guides',
+          label: 'Hackathons',
+          to: '/hackathons/manage-hives',
           position: 'left',
         },
         {
-          label: 'Solutions',
-          to: '/docs/use-cases',
+          label: 'Organizations',
+          to: '/orgs/why-nexthive',
           position: 'left',
         },
 
