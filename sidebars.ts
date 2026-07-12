@@ -7,8 +7,9 @@ module.exports = {
       items: [
         'start-here/what-is-nexthive',
         'start-here/why-nexthive-exists',
+        'start-here/create-a-nexthive-account',
         'start-here/how-nexthive-works',
-        'start-here/ecosystem-overview',
+        'start-here/understanding-the-nextHive-ecosystem',
         'start-here/first-30-minutes',
         'start-here/what-nexthive-is-not',
       ],
