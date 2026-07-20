@@ -5,7 +5,21 @@
  */
 
 /* You can override the default Infima variables here. */
+
+/* Geist font, served locally via Fontsource */
+@import '~@fontsource/geist/400.css';
+@import '~@fontsource/geist/500.css';
+@import '~@fontsource/geist/600.css';
+@import '~@fontsource/geist/700.css';
+@import '~@fontsource/geist-mono/400.css';
+@import '~@fontsource/geist-mono/500.css';
+
 :root {
+  --ifm-font-family-base: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ifm-heading-font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ifm-font-family-monospace: 'Geist Mono', SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  /* Primary Color */
   --ifm-color-primary: #fdb606;
   --ifm-color-primary-dark: #e7a502;
   --ifm-color-primary-darker: #da9c02;
@@ -17,14 +31,15 @@
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #fdb606;
-  --ifm-color-primary-dark: #e7a502;
-  --ifm-color-primary-darker: #da9c02;
-  --ifm-color-primary-darkest: #b48101;
-  --ifm-color-primary-light: #fdbe20;
-  --ifm-color-primary-lighter: #fdc12d;
-  --ifm-color-primary-lightest: #fecd53;
+  --ifm-color-primary: #ffc439;
+  --ifm-color-primary-dark: #e2a818;
+  --ifm-color-primary-darker: #d59e13;
+  --ifm-color-primary-darkest: #af810c;
+  --ifm-color-primary-light: #ffce5b;
+  --ifm-color-primary-lighter: #ffd36d;
+  --ifm-color-primary-lightest: #ffe19e;
 }
+
 
 /* Custom Styles */
 .menu__list .menu__list {
