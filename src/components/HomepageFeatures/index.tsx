@@ -1,56 +1,106 @@
 import type {ReactNode} from 'react';
-import clsx from 'clsx';
+import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 
-type FeatureItem = {
+type LinkCard = {
   title: string;
-  Svg: React.ComponentType<React.ComponentProps<'svg'>>;
-  description: ReactNode;
+  description: string;
+  to: string;
 };
 
-const FeatureList: FeatureItem[] = [
+const startHere: LinkCard[] = [
   {
-    title: 'Easy to Use',
-    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
-    description: (
-      <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
-      </>
-    ),
+    title: 'Start Here',
+    description: 'What NextHive is, why it exists, and how the pieces fit together.',
+    to: '/docs/start-here/what-is-nexthive',
   },
   {
-    title: 'Focus on What Matters',
-    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
-    description: (
-      <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
-      </>
-    ),
-  },
-  {
-    title: 'Powered by React',
-    Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
-    description: (
-      <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
-      </>
-    ),
+    title: 'Core Concepts',
+    description: 'Hives, Proof of Work, Signals, KSB, and the ideas everything else builds on.',
+    to: '/docs/core/hives',
   },
 ];
 
-function Feature({title, Svg, description}: FeatureItem) {
+const personas: LinkCard[] = [
+  {
+    title: 'Learners & Builders',
+    description: 'Build your proof of work, grow reputation, and find collaborators.',
+    to: '/docs/learners/learning-journey',
+  },
+  {
+    title: 'Community Builders',
+    description: 'Launch and grow a Hive, design engagement, scale governance.',
+    to: '/docs/community/building-on-nexthive',
+  },
+  {
+    title: 'Bootcamps',
+    description: 'Structure programs, track progress, and assess outcomes fairly.',
+    to: '/docs/bootcamps/running',
+  },
+  {
+    title: 'Hackathons',
+    description: 'Run events end-to-end, from team formation to judging to momentum.',
+    to: '/docs/hackathons/running',
+  },
+  {
+    title: 'Organizations',
+    description: 'Talent development, innovation challenges, and workforce insight.',
+    to: '/docs/org/why-nexthive',
+  },
+  {
+    title: 'Universities',
+    description: 'Teaching, assessment, and student development beyond exams.',
+    to: '/docs/universities/nexthive',
+  },
+];
+
+const reference: LinkCard[] = [
+  {
+    title: 'How-To Guides',
+    description: 'Task-focused steps for Hives, activities, reviews, and more.',
+    to: '/docs/how-to/create-hive',
+  },
+  {
+    title: 'Use Cases',
+    description: 'See NextHive applied — bootcamp, hackathon, startup team, and more.',
+    to: '/docs/use-cases/bootcamp',
+  },
+];
+
+function Card({title, description, to}: LinkCard) {
   return (
-    <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
-      </div>
-      <div className="text--center padding-horiz--md">
-        <Heading as="h3">{title}</Heading>
-        <p>{description}</p>
+    <Link to={to} className={styles.card}>
+      <span className={styles.cardTitle}>{title}</span>
+      <span className={styles.cardDesc}>{description}</span>
+      <span className={styles.cardArrow} aria-hidden="true">
+        →
+      </span>
+    </Link>
+  );
+}
+
+function Section({
+  eyebrow,
+  heading,
+  cards,
+  gridClassName,
+}: {
+  eyebrow: string;
+  heading: string;
+  cards: LinkCard[];
+  gridClassName: string;
+}) {
+  return (
+    <div className={styles.section}>
+      <div className={styles.eyebrow}>{eyebrow}</div>
+      <Heading as="h2" className={styles.sectionHeading}>
+        {heading}
+      </Heading>
+      <div className={gridClassName}>
+        {cards.map((card) => (
+          <Card key={card.to} {...card} />
+        ))}
       </div>
     </div>
   );
@@ -60,10 +110,40 @@ export default function HomepageFeatures(): ReactNode {
   return (
     <section className={styles.features}>
       <div className="container">
-        <div className="row">
-          {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
-          ))}
+        <Section
+          eyebrow="New here?"
+          heading="Start with the basics"
+          cards={startHere}
+          gridClassName={styles.startGrid}
+        />
+
+        <Section
+          eyebrow="Choose your path"
+          heading="Who are you building as?"
+          cards={personas}
+          gridClassName={styles.personaGrid}
+        />
+
+        <Section
+          eyebrow="Reference"
+          heading="Look something up"
+          cards={reference}
+          gridClassName={styles.startGrid}
+        />
+
+        <div className={styles.founderBand}>
+          <div>
+            <div className={styles.eyebrow}>From the team</div>
+            <Heading as="h2" className={styles.founderHeading}>
+              Founder Notes
+            </Heading>
+            <p className={styles.founderDesc}>
+              Unfiltered thinking on capability, trust, and building for Africa first.
+            </p>
+          </div>
+          <Link to="/blog" className={styles.founderLink}>
+            Read the notes →
+          </Link>
         </div>
       </div>
     </section>

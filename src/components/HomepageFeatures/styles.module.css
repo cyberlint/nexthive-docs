@@ -1,11 +1,132 @@
 .features {
-  display: flex;
-  align-items: center;
-  padding: 2rem 0;
-  width: 100%;
+  padding: 4rem 0 6rem;
 }
 
-.featureSvg {
-  height: 200px;
-  width: 200px;
+.section {
+  margin-bottom: 4rem;
+}
+
+.eyebrow {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ifm-color-primary-dark);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.sectionHeading {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.75rem;
+}
+
+.startGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.personaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .personaGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .startGrid,
+  .personaGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  text-decoration: none !important;
+  color: var(--ifm-font-color-base);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  position: relative;
+}
+
+.card:hover {
+  border-color: var(--ifm-color-primary);
+  transform: translateY(-2px);
+  color: var(--ifm-font-color-base);
+}
+
+.cardTitle {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.cardDesc {
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+  line-height: 1.5;
+}
+
+.cardArrow {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: var(--ifm-color-emphasis-500);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover .cardArrow {
+  color: var(--ifm-color-primary);
+  transform: translateX(3px);
+}
+
+.founderBand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: 2rem 2.25rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ifm-color-primary) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ifm-color-primary) 25%, transparent);
+}
+
+.founderHeading {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+}
+
+.founderDesc {
+  margin: 0;
+  color: var(--ifm-color-emphasis-700);
+  max-width: 480px;
+}
+
+.founderLink {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ifm-font-color-base) !important;
+  text-decoration: none !important;
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.founderLink:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary-dark) !important;
 }
