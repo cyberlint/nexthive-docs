@@ -190,3 +190,142 @@
   border-radius: 8px;
   font-weight: 600;
 }
+
+/* ============================================================
+   Blog — Founder Notes
+   Append this block to the end of src/css/custom.css
+   ============================================================ */
+
+/* Author byline: no photo, name + title + date */
+.blog-list-page .avatar__photo-link,
+.blog-list-page .avatar__photo,
+.blog-post-page .avatar__photo-link,
+.blog-post-page .avatar__photo {
+  display: none !important;
+}
+
+.blog-list-page .avatar__intro,
+.blog-post-page .avatar__intro {
+  margin-left: 0;
+}
+
+.blog-list-page .avatar__subtitle,
+.blog-post-page .avatar__subtitle {
+  font-size: 0.82rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.blog-list-page .avatar__name,
+.blog-post-page .avatar__name {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Amber signature underline on the post-page byline only */
+.blog-post-page .avatar__name {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+
+.blog-post-page .avatar__name::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--ifm-color-primary);
+  border-radius: 2px;
+}
+
+/* Date metadata: mono, small caps, muted */
+.blog-list-page time,
+.blog-post-page time {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-600);
+}
+
+/* Post title */
+.blog-post-page article h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 1.75rem;
+  color: var(--ifm-font-color-base) !important;
+}
+
+/* List-page titles: neutral text, amber only on hover (was inheriting
+   full amber from the wrapping <Link>, which read as a bug, not a signature) */
+.blog-list-page article h2,
+.blog-list-page article h2 a {
+  color: var(--ifm-font-color-base) !important;
+}
+
+.blog-list-page article h2 a:hover {
+  color: var(--ifm-color-primary) !important;
+  text-decoration: none;
+}
+
+/* Editorial body copy: comfortable width and rhythm */
+.blog-post-page .markdown {
+  font-size: 1.08rem;
+  line-height: 1.75;
+  max-width: 680px;
+}
+
+.blog-post-page .markdown blockquote {
+  border-left: 2.5px solid var(--ifm-color-primary);
+  background: transparent;
+  font-style: italic;
+  color: var(--ifm-color-emphasis-700);
+  padding: 0.2rem 0 0.2rem 1.25rem;
+  margin: 2rem 0;
+}
+
+/* Blog list: the latest post reads as a featured note */
+.blog-list-page article:first-of-type {
+  padding-bottom: 2.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.blog-list-page article h2 {
+  font-size: 1.3rem !important;
+  letter-spacing: -0.01em;
+}
+
+.blog-list-page article:first-of-type h2 {
+  font-size: 1.9rem !important;
+  letter-spacing: -0.015em;
+}
+
+/* Whole card clickable: stretch the title link over the full card,
+   drop the separate "Read more" link */
+.blog-list-page article {
+  position: relative;
+}
+
+.blog-list-page article footer {
+  display: none;
+}
+
+.blog-list-page article h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* keep any other links inside the excerpt body clickable above the overlay */
+.blog-list-page article a:not(h2 a) {
+  position: relative;
+  z-index: 1;
+}
+
+.blog-list-page article:hover {
+  cursor: pointer;
+}

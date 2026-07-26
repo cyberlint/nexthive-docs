@@ -10,9 +10,9 @@ const config: Config = {
   favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
-  future: {
-    v4: true, // Improve compatibility with the upcoming Docusaurus v4
-  },
+  // future: {
+  //   v4: true, // Improve compatibility with the upcoming Docusaurus v4
+  // },
 
   // Set the production url of your site here
   url: 'https://your-docusaurus-site.example.com',
@@ -48,6 +48,7 @@ const config: Config = {
         },
         blog: {
           showReadingTime: false,
+          blogSidebarCount: 0,
           feedOptions: {
             type: ['rss', 'atom'],
             xslt: true,
@@ -81,29 +82,33 @@ const config: Config = {
         src: 'img/logo.svg',
       },
       items: [
-        {
-          label: 'Hives',
-          to: '/docs/core/hives',
-          position: 'left',
-        },
-        {
-          label: 'Hackathons',
-          to: '/docs/hackathons/manage-hives',
-          position: 'left',
-        },
-        {
-          label: 'Organizations',
-          to: '/docs/org/why-nexthive',
-          position: 'left',
-        },
-
-        {
-          href: 'https://hives.africa',
-          label: 'Platform',
-          position: 'right',
-          className: 'navbar-platform-button',
-        },
-      ],
+  {
+    label: 'Hives',
+    to: '/docs/core/hives',
+    position: 'left',
+  },
+  {
+    label: 'Hackathons',
+    to: '/docs/hackathons/manage-hives',
+    position: 'left',
+  },
+  {
+    label: 'Organizations',
+    to: '/docs/org/why-nexthive',
+    position: 'left',
+  },
+  {
+    label: 'Founder Notes',
+    to: '/blog',
+    position: 'left',
+  },
+  {
+    href: 'https://hives.africa',
+    label: 'Platform',
+    position: 'right',
+    className: 'navbar-platform-button',
+  },
+],
     },
     footer: {
       style: 'dark',
@@ -121,16 +126,16 @@ const config: Config = {
           title: 'Community',
           items: [
             {
-              label: 'Stack Overflow',
-              href: 'https://stackoverflow.com/questions/tagged/docusaurus',
+              label: 'LinkedIn',
+              href: 'https://www.linkedin.com/company/nexthive',
             },
             {
-              label: 'Discord',
-              href: 'https://discordapp.com/invite/docusaurus',
+              label: 'Facebook',
+              href: 'https://www.facebook.com/nexthive',
             },
             {
               label: 'X',
-              href: 'https://x.com/docusaurus',
+              href: 'https://x.com/nexthive_hq',
             },
           ],
         },
