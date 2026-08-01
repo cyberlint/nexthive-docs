@@ -340,3 +340,26 @@
 .blog-list-page article:hover {
   cursor: pointer;
 }
+
+/* Images embedded directly in post markdown (![alt](/img/...)) —
+   list-page excerpt gets a shorter crop, full post page gets a taller one,
+   both consistent width/radius/border so they read as intentional, not dropped-in */
+.blog-post-page .markdown img,
+.blog-list-page .markdown img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  margin: 0.25rem 0 1.5rem;
+}
+
+.blog-list-page .markdown img {
+  max-width: 680px;
+  aspect-ratio: 16 / 9;
+}
+
+.blog-post-page .markdown img {
+  aspect-ratio: 21 / 9;
+  margin: 0.25rem 0 2rem;
+}
