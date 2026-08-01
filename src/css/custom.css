@@ -294,6 +294,17 @@
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
 
+/* Every other post gets its own divider too, now that the list has grown —
+   whitespace alone stopped being enough to separate adjacent posts */
+.blog-list-page article:not(:first-of-type) {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.blog-list-page article:last-of-type {
+  border-bottom: none;
+}
+
 .blog-list-page article h2 {
   font-size: 1.3rem !important;
   letter-spacing: -0.01em;
